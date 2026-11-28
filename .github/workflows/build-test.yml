@@ -28,6 +28,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          submodules: recursive
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -55,12 +57,12 @@ jobs:
       - name: Configure CMake (Windows)
         if: runner.os == 'Windows'
         run: |
-          cmake -B build
+          cmake -B build -DFMOD_PLUGINS_BUILD_TESTS=ON
 
       - name: Configure CMake (Linux/macOS)
         if: runner.os != 'Windows'
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+          cmake -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DFMOD_PLUGINS_BUILD_TESTS=ON
 
       - name: Build (Windows)
         if: runner.os == 'Windows'
@@ -71,6 +73,16 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           cmake --build build
+
+      - name: Unit Tests (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          ctest --test-dir build --build-config ${{ matrix.build_type }} --output-on-failure --verbose
+
+      - name: Unit Tests (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: |
+          ctest --test-dir build --output-on-failure --verbose
 
       - name: Upload build artifacts
         if: failure()

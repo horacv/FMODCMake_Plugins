@@ -1,0 +1,3 @@
+[submodule "tests/libs/doctest"]
+	path = tests/libs/doctest
+	url = https://github.com/doctest/doctest.git

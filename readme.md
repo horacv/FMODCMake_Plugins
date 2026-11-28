@@ -34,6 +34,7 @@ DSP helper functions are implemented in standalone libraries: a header-only DSP 
 
 - Debug: `cmake -B build/debug -DCMAKE_BUILD_TYPE=Debug && cmake --build build/debug`
 - Release: `cmake -B build/release -DCMAKE_BUILD_TYPE=Release && cmake --build build/release`
+- Tests: `cmake -B build/debug -DCMAKE_BUILD_TYPE=Debug -DFMOD_PLUGINS_BUILD_TESTS=ON && cmake --build build/debug && ctest --test-dir build/debug --output-on-failure`
 
 ## Project Structure
 
@@ -55,6 +56,7 @@ DSP helper functions are implemented in standalone libraries: a header-only DSP 
 │   ├── delay/            # Delay / echo
 │   └── tone_generator/   # Tone generator (Sine, Saw, Triangle, Square, Noise)
 ├── fmod_project/         # FMOD Studio project files (empty, ignored by default)
+├── tests/                # Unit tests
 └── tools/                # Python scripts for setting up the FMOD API
 ```
 
@@ -97,6 +99,7 @@ DSP helper functions are implemented in standalone libraries: a header-only DSP 
 - [Subnormal Numbers (Wikipedia)](https://en.wikipedia.org/wiki/Subnormal_number)
 - [PolyBLEP Oscillator (Martin Finke)](https://www.martin-finke.de/articles/audio-plugins-018-polyblep-oscillator/)
 - [PolyBLEP GitHub](https://github.com/martinfinke/PolyBLEP/blob/master/PolyBLEP.cpp)
+- [doctest Documentation](https://github.com/doctest/doctest) — C++ testing framework used for unit tests
 - [CMake Projects in Visual Studio](https://learn.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=msvc-170)
 - [Create a CMake hello world project in VS Code](https://code.visualstudio.com/docs/cpp/cmake-quickstart)
 - [Xcode generator in CMake](https://cmake.org/cmake/help/latest/generator/Xcode.html)
